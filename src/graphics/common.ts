@@ -2,7 +2,7 @@ import anime from "animejs/lib/anime.es"
 import type { PlaybackReplicant } from '../types/schemas/playbackReplicant';
 
 //Replicant
-const playbackRep = nodecg.Replicant<PlaybackReplicant>("playback","nodecg-playback");
+const playbackRep = nodecg.Replicant<PlaybackReplicant>("playback");
 const gameBGMRep = nodecg.Replicant<Boolean>("gameBGM");
 const memoRep = nodecg.Replicant<String>("memo");
 

@@ -2,7 +2,7 @@ import type { PlaybackReplicant } from '../types/schemas/playbackReplicant';
 
 
 //Rep
-const playbackRep = nodecg.Replicant<PlaybackReplicant>('playback', 'nodecg-playback');
+const playbackRep = nodecg.Replicant<PlaybackReplicant>('playback');
 const gameBGMRep = nodecg.Replicant<Boolean>("gameBGM");
 //Elm
 const stateElm = document.getElementById("state");
