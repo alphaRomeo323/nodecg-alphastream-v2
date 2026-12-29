@@ -7,11 +7,10 @@
 		// Output related
 		"target": "es2021",
 		"outDir": "./build",
-		"module": "commonjs",
+		"module": "nodenext",
 
 		// Module resolution
-		"moduleResolution": "node",
-		"allowSyntheticDefaultImports": true,
+		"moduleResolution": "nodenext",
 		"resolveJsonModule": true,
 
 		// Type checking
@@ -23,5 +22,5 @@
 		"sourceMap": true,
 		"inlineSourceMap": false
 	},
-	"include": ["src/**/*.ts", "src/**/*.tsx", "node_modules/@nodecg/types/augment-window.d.ts"]
+	"include": ["src/**/*.ts", "src/**/*.tsx"]
 }

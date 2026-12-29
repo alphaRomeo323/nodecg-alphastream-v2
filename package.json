@@ -144,7 +144,7 @@
     "ts-node": "*"
   },
   "devDependencies": {
-    "@nodecg/types": "~2.3.0",
+    "@nodecg/types": "~2.8.0",
     "@parcel/config-default": "*",
     "@parcel/core": "*",
     "@parcel/reporter-cli": "*",
@@ -153,7 +153,7 @@
     "@tsparticles/engine": "^3.5.0",
     "@tsparticles/slim": "^3.5.0",
     "@types/animejs": "^3.1.12",
-    "@types/node": "^18",
+    "@types/node": "^24.19.5",
     "animejs": "^3.2.2",
     "concurrently": "*",
     "glob": "^10.2.7",
