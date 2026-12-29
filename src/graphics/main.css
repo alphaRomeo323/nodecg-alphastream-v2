@@ -1,8 +1,11 @@
 @import url(https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/css/materialdesignicons.min.css);
 @import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Noto+Color+Emoji&family=Yusei+Magic&display=swap');
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss" source(".");
+
+@theme {
+    --drop-shadow-3xl: 0 25px 20px rgba(0, 0, 0, 0.5);
+    --shadow-inner-lg: inset 0 10px 20px -3px rgb(0 0 0 / 0.05);
+}
 
 .font-jp {
     font-family: "M PLUS Rounded 1c", sans-serif;

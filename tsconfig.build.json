@@ -11,7 +11,7 @@
 
 		// Module resolution
 		"moduleResolution": "node",
-		"esModuleInterop": true,
+		"allowSyntheticDefaultImports": true,
 		"resolveJsonModule": true,
 
 		// Type checking

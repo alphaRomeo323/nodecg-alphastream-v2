@@ -1,0 +1,11 @@
+@import "tailwindcss" source(".");
+
+@layer base {
+    input {
+        background-color: white;
+    }
+
+    button {
+        cursor: pointer;
+    }
+}

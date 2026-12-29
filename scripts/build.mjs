@@ -14,7 +14,7 @@ import { Parcel } from '@parcel/core';
 import chokidar from 'chokidar';
 
 // Ours
-import pjson from '../package.json' assert { type: 'json' };
+import pjson from '../package.json' with { type: 'json' };
 import debounce from './debounce.mjs';
 
 const buildAll = argv.includes('--all');
@@ -135,7 +135,7 @@ try {
 }
 
 function doBuildSchemas() {
-  execSync('npm run generate-schema-types');
+  execSync('npm run generate-schema-types', { stdio: 'inherit' });
   process.stdout.write(`🔧 Built Replicant schema types!\n`);
 }
 
