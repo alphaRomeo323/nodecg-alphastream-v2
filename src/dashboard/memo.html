@@ -10,10 +10,22 @@
             <div>
                 <input type="text" name="memo" id="memo" size="36" class="rounded-xs text-black">
             </div>
-            <div class="pt-3">
+            <div class="pt-3 flex flex-row gap-2">
                 <button id="apply" class="rounded-md bg-gray-300 text-black px-2 py-1 shadow-sm active:shadow-none active:bg-gray-400 text-xl font-bold">Apply</button>
+                <button id="clear" class="rounded-md bg-gray-300 text-black px-2 py-1 shadow-sm active:shadow-none active:bg-gray-400 text-xl font-bold">Clear</button>
             </div>
         </div>
+        <section class="px-4 pb-4">
+            <h2 class="font-bold">History</h2>
+            <ul id="memo-history" class="max-h-64 overflow-y-auto"></ul>
+            <template id="history-item">
+                <li class="flex items-center gap-2 py-1">
+                    <span class="flex-1 min-w-0 whitespace-pre-wrap wrap-anywhere"></span>
+                    <button class="apply rounded-md bg-gray-300 text-black px-2 py-1 active:bg-gray-400">Apply</button>
+                    <button class="remove rounded-md bg-gray-300 text-black px-2 py-1 active:bg-gray-400">Remove</button>
+                </li>
+            </template>
+        </section>
         <script src="./memo.ts" type="module"></script>
     </body>
 </html>
