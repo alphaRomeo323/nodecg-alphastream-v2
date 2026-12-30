@@ -40,7 +40,7 @@ NodeCG.waitForReplicants(chatRep).then(() => {
 							if (item.isCustomEmoji === true){
 								const newCustomEmoji = document.createElement("img");
                             	newCustomEmoji.src = item.url;
-                            	newCustomEmoji.classList.add("h-6", "w-6", "mx-1", "inline-block", "align-middle");
+                            	newCustomEmoji.classList.add("h-7", "w-7", "mx-1", "inline-block", "align-middle");
 								contentElm.appendChild(newCustomEmoji);
 							}
 							else{

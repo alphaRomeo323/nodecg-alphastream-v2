@@ -1,10 +1,15 @@
 @import url(https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/css/materialdesignicons.min.css);
 @import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Noto+Color+Emoji&family=Yusei+Magic&display=swap');
-@import "tailwindcss" source(".");
+@import "tailwindcss";
 
 @theme {
     --drop-shadow-3xl: 0 25px 20px rgba(0, 0, 0, 0.5);
     --shadow-inner-lg: inset 0 10px 20px -3px rgb(0 0 0 / 0.05);
+    --color-base: var(--color-orange-50);
+    --color-surface: var(--color-orange-100);
+    --color-secondary: var(--color-orange-200);
+    --color-primary: var(--color-orange-300);
+    --color-accent: var(--color-sky-200);
 }
 
 .font-jp {
@@ -14,16 +19,17 @@
     font-family: "Yusei Magic", "Noto Color Emoji", serif;
     font-weight: 400;
     font-style: normal;
+    @apply text-3xl/tight
 }
 
 .clock{
-    @apply py-2 bg-orange-300 shadow-lg text-3xl;
+    @apply py-2  shadow-lg text-3xl;
 }
 .playback{
-    @apply h-12 py-2 overflow-hidden bg-lime-300 shadow-lg text-2xl;
+    @apply h-14 py-3 overflow-hidden  shadow-lg text-3xl;
 }
 .live{
-    @apply absolute top-0 bg-stone-400 p-2 rounded-b-lg border-b-2 border-x-2 border-red-500 shadow-2xl text-3xl;
+    @apply absolute top-0 bg-primary p-2 rounded-b-lg border-b-2 border-x-2 border-red-500 shadow-2xl text-3xl;
 }
 
 .keyvalue{

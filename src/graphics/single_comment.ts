@@ -10,7 +10,7 @@ const chatRep = nodecg.Replicant<ChatReplicant>("chat", "nodecg-livechat");
 NodeCG.waitForReplicants(chatRep).then(() => {
 	chatRep.on("change", (newValue,oldValue) =>{
 
-		if(!isChat(oldValue) || !isChat(newValue)){
+		if(!isChat(newValue)){
 			return;
 		}
 		if(oldValue === newValue){
@@ -40,7 +40,7 @@ NodeCG.waitForReplicants(chatRep).then(() => {
 							if (item.isCustomEmoji === true){
 								const newCustomEmoji = document.createElement("img");
                             	newCustomEmoji.src = item.url;
-                            	newCustomEmoji.classList.add("h-6", "w-6", "mx-1", "inline-block", "align-middle");
+                            	newCustomEmoji.classList.add("h-7", "w-7", "mx-1", "inline-block", "align-middle");
 								contentElm.appendChild(newCustomEmoji);
 							}
 							else{
@@ -72,10 +72,6 @@ NodeCG.waitForReplicants(chatRep).then(() => {
 				opacity: [0,1],
 				scale: [0.8,1],
 
-			})
-			tl.add({
-				delay: 60000,
-				opacity: 0
 			})
 			chatElm.innerHTML = ""
 			chatElm.appendChild(newChatElm);

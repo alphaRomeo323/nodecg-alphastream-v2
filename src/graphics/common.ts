@@ -93,7 +93,7 @@ const BGMChangeAnime = () => {
 		tl.add({
 			delay: 5000,
 			duration: 1000,
-			translateY: -40
+			translateY: -46
 		})
 	}
 }
