@@ -16,13 +16,10 @@ NodeCG.waitForReplicants(chatRep).then(() => {
 		if(oldValue === newValue){
 			return;
 		}
-		const chatElm = document.getElementById("chat")
-		const tempElm = document.getElementById("chat-template");
-		const authorElm = document.getElementById("chat-author");
-		const contentElm = document.getElementById("chat-content");
-		if (chatElm == null || tempElm == null || authorElm == null || contentElm == null){
-			return;
-		}
+		const chatElm = document.querySelector<HTMLElement>("#chat")!;
+		const tempElm = document.querySelector<HTMLElement>("#chat-template")!;
+		const authorElm = document.querySelector<HTMLElement>("#chat-author")!;
+		const contentElm = document.querySelector<HTMLElement>("#chat-content")!;
 		authorElm.innerText = newValue.author;
 		contentElm.innerHTML = ""
 		switch(newValue.platform){

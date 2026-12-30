@@ -6,8 +6,8 @@ const switchMsgRep = nodecg.Replicant<String>("switchMsg");
 const asset = nodecg.Replicant("assets:animes");
 
 //Elements
-const switchMsgElm = document.getElementById("msg");
-const animeImgElm = document.getElementById("anime-img");
+const switchMsgElm = document.querySelector<HTMLElement>("#msg")!;
+const animeImgElm = document.querySelector<HTMLImageElement>("#anime-img")!;
 
 (async () => {
     await loadSlim(tsParticles);
@@ -19,7 +19,6 @@ const animeImgElm = document.getElementById("anime-img");
 })();
 
 NodeCG.waitForReplicants(switchMsgRep, asset).then(()=>{
-    if (!(animeImgElm instanceof HTMLImageElement && switchMsgElm instanceof HTMLElement)) return;
     asset.on('change', newVal => {
         if(Array.isArray(newVal)){
             const randInt = Math.floor( Math.random() * newVal.length );

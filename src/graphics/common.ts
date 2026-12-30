@@ -8,15 +8,13 @@ const memoRep = nodecg.Replicant<String>("memo");
 
 //Clock
 window.onload = () =>{
-	const clockElm = document.getElementById("clock");
-	if(clockElm != null){
+	const clockElm = document.querySelector<HTMLElement>("#clock")!;
+	clock(clockElm);
+	setInterval(()=>{
 		clock(clockElm);
-		setInterval(()=>{
-			clock(clockElm);
-		}, 1000);
-	}
-	
+	}, 1000);
 }
+
 const clock = (e: HTMLElement) => {
 	const time = new Date();
 	e.innerText = chk(time.getHours()) + ':' + chk(time.getMinutes()) + ':' + chk(time.getSeconds());
@@ -38,10 +36,7 @@ NodeCG.waitForReplicants(playbackRep, gameBGMRep).then(()=>{
 });
 
 const BGMChangeAnime = () => {
-	const playbackElm = document.getElementById("playback-text");
-	if (playbackElm == null){
-		return;
-	}
+	const playbackElm = document.querySelector<HTMLElement>("#playback-text")!;
 	if(!isPlayback(playbackRep.value)){
 		return;
 	}
@@ -53,9 +48,9 @@ const BGMChangeAnime = () => {
 		duration: 1,
 		translateY: 0,
 		complete: () => {
-			const stateElm = document.getElementById("status");
-			const artistElm = document.getElementById("artist");
-			const trackElm = document.getElementById("track");
+			const stateElm = document.querySelector<HTMLElement>("#status")!;
+			const artistElm = document.querySelector<HTMLElement>("#artist")!;
+			const trackElm = document.querySelector<HTMLElement>("#track")!;
 			if (stateElm == null || artistElm == null || trackElm == null){
 				return;
 			}
@@ -104,7 +99,7 @@ NodeCG.waitForReplicants(memoRep).then(()=>{
 		if (typeof newValue !== "string"){
 			return;
 		}
-		const memoElm = document.getElementById("memo");
+		const memoElm = document.querySelector<HTMLElement>("memo");
 		if( memoElm == null){
 			return;
 		}

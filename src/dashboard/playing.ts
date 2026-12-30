@@ -5,33 +5,33 @@ import type { PlaybackReplicant } from '../types/schemas/playbackReplicant';
 const playbackRep = nodecg.Replicant<PlaybackReplicant>('playback');
 const gameBGMRep = nodecg.Replicant<Boolean>("gameBGM");
 //Elm
-const stateElm = document.getElementById("state");
-const titleElm = document.getElementById("title");
-const artistElm = document.getElementById("artist");
-const albumElm = document.getElementById("album");
-const checkInput = document.getElementById("gameBGM");
-if (stateElm !== null && titleElm !== null && artistElm !== null && albumElm !== null && checkInput !== null && checkInput instanceof HTMLInputElement){
-	NodeCG.waitForReplicants(playbackRep, gameBGMRep).then(() => {
-		
-		playbackRep.on('change', (newVal) => {
-			if(newVal !== undefined){
-				switch(newVal.state){
-					case 0: stateElm.innerText = "stop";		break;
-					case 1: stateElm.innerText = "play_arrow";	break;
-					case 2:	stateElm.innerText = "pause";     	break;
-				}
-				titleElm.innerText = newVal.title;
-				artistElm.innerText = newVal.artist || "";
-				albumElm.innerText = newVal.album || "";
+const stateElm = document.querySelector<HTMLElement>("#state")!;
+const titleElm = document.querySelector<HTMLElement>("#title")!;
+const artistElm = document.querySelector<HTMLElement>("#artist")!;
+const albumElm = document.querySelector<HTMLElement>("#album")!;
+const checkInput = document.querySelector<HTMLInputElement>("#gameBGM")!;
+
+NodeCG.waitForReplicants(playbackRep, gameBGMRep).then(() => {
+	//現在の再生曲を表示	
+	playbackRep.on('change', (newVal) => {
+		if(newVal !== undefined){
+			switch(newVal.state){
+				case 0: stateElm.innerText = "stop";		break;
+				case 1: stateElm.innerText = "play_arrow";	break;
+				case 2:	stateElm.innerText = "pause";     	break;
 			}
-		});
-		gameBGMRep.on("change", newValue => {
-			if (typeof newValue === "boolean"){
-				checkInput.checked = newValue;
-			}
-		});
-		checkInput.addEventListener("change", ()=>{
-			gameBGMRep.value = checkInput.checked;
-		});
+			titleElm.innerText = newVal.title;
+			artistElm.innerText = newVal.artist || "";
+			albumElm.innerText = newVal.album || "";
+		}
 	});
-}
+	//ゲームBGMモードの変更
+	gameBGMRep.on("change", newValue => {
+		if (typeof newValue === "boolean"){
+			checkInput.checked = newValue;
+		}
+	});
+	checkInput.addEventListener("change", ()=>{
+		gameBGMRep.value = checkInput.checked;
+	});
+});
